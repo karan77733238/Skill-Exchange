@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillShare - Share Your Skills</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0;
+            position: relative;
+            min-height: 100vh;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Navigation Styles */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: white;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .nav-item.active {
+            color: #6a11cb;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 15px;
+            padding-bottom: 70px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page Styles */
+        .search-bar {
+            display: flex;
+            background-color: white;
+            border-radius: 50px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0 10px;
+            font-size: 16px;
+        }
+
+        .search-bar i {
+            color: #666;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin: 20px 0 15px;
+            font-weight: 600;
+        }
+
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .category {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .skill-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .skill-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .skill-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+            color: #6a11cb;
+        }
+
+        .skill-info h3 {
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .skill-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .skill-rating {
+            margin-left: auto;
+            color: #ffc107;
+            font-size: 14px;
+        }
+
+        .skill-description {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .skill-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-price {
+            font-weight: bold;
+            color: #6a11cb;
+        }
+
+        .hire-btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Profile Page Styles */
+        .profile-header {
+            text-align: center;
+            padding: 20px 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 0 0 20px 20px;
+            margin: -15px -15px 20px -15px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: white;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #6a11cb;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .profile-title {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #6a11cb;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .profile-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 16px;
+        }
+
+        .edit-btn {
+            background: none;
+            border: none;
+            color: #6a11cb;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-item i {
+            width: 30px;
+            color: #6a11cb;
+        }
+
+        /* Map Page Styles */
+        .map-container {
+            height: 300px;
+            background-color: #eee;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .map-legend {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+
+        .skillers-nearby {
+            margin-top: 20px;
+        }
+
+        /* Auth Pages Styles */
+        .auth-container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .auth-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #6a11cb;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .auth-switch a {
+            color: #6a11cb;
+            text-decoration: none;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .payment-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .payment-option.active {
+            border-color: #6a11cb;
+            background-color: #f9f5ff;
+        }
+
+        .payment-option i {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #6a11cb;
+        }
+
+        .contact-details {
+            margin: 15px 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-item i {
+            width: 30px;
+            color: #6a11cb;
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 400px;
+                margin: 20px auto;
+                min-height: calc(100vh - 40px);
+                border-radius: 20px;
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <h1>SkillShare</h1>
+            </div>
+        </header>
+
+        <main>
+            <!-- Home Page -->
+            <div id="home-page" class="page active">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for skills...">
+                </div>
+
+                <div class="categories">
+                    <div class="category">All Skills</div>
+                    <div class="category">Design</div>
+                    <div class="category">Development</div>
+                    <div class="category">Marketing</div>
+                    <div class="category">Writing</div>
+                    <div class="category">Music</div>
+                    <div class="category">Photography</div>
+                </div>
+
+                <h2 class="section-title">Popular Skills</h2>
+
+                <div class="skill-cards">
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-avatar">JS</div>
+                            <div class="skill-info">
+                                <h3>John Smith</h3>
+                                <p>Web Developer</p>
+                            </div>
+                            <div class="skill-rating">
+                                <i class="fas fa-star"></i> 4.8
+                            </div>
+                        </div>
+                        <div class="skill-description">
+                            Full-stack web developer with 5 years of experience. Specialized in React and Node.js.
+                        </div>
+                        <div class="skill-footer">
+                            <div class="skill-price">$45/hr</div>
+                            <button class="hire-btn" data-user="John Smith">Hire Now</button>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-avatar">SD</div>
+                            <div class="skill-info">
+                                <h3>Sarah Davis</h3>
+                                <p>Graphic Designer</p>
+                            </div>
+                            <div class="skill-rating">
+                                <i class="fas fa-star"></i> 4.9
+                            </div>
+                        </div>
+                        <div class="skill-description">
+                            Creative graphic designer specializing in branding and UI/UX design.
+                        </div>
+                        <div class="skill-footer">
+                            <div class="skill-price">$35/hr</div>
+                            <button class="hire-btn" data-user="Sarah Davis">Hire Now</button>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-avatar">MJ</div>
+                            <div class="skill-info">
+                                <h3>Mike Johnson</h3>
+                                <p>Photographer</p>
+                            </div>
+                            <div class="skill-rating">
+                                <i class="fas fa-star"></i> 4.7
+                            </div>
+                        </div>
+                        <div class="skill-description">
+                            Professional photographer specializing in portrait and event photography.
+                        </div>
+                        <div class="skill-footer">
+                            <div class="skill-price">$50/hr</div>
+                            <button class="hire-btn" data-user="Mike Johnson">Hire Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Page -->
+            <div id="map-page" class="page">
+                <h2 class="section-title">Find Skilled People Nearby</h2>
+                
+                <div class="map-container">
+                    <i class="fas fa-map-marker-alt" style="font-size: 40px;"></i>
+                    <p>Interactive Map Loading...</p>
+                </div>
+
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #6a11cb;"></div>
+                        <span>Designers</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #2575fc;"></div>
+                        <span>Developers</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #ff6b6b;"></div>
+                        <span>Writers</span>
+                    </div>
+                </div>
+
+                <div class="skillers-nearby">
+                    <h2 class="section-title">People Near You</h2>
+                    <div class="skill-cards">
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <div class="skill-avatar">AR</div>
+                                <div class="skill-info">
+                                    <h3>Alex Rodriguez</h3>
+                                    <p>UI/UX Designer</p>
+                                </div>
+                                <div class="skill-rating">
+                                    <i class="fas fa-star"></i> 4.8
+                                </div>
+                            </div>
+                            <div class="skill-description">
+                                UI/UX designer with expertise in mobile app design and prototyping.
+                            </div>
+                            <div class="skill-footer">
+                                <div class="skill-distance">0.5 miles away</div>
+                                <button class="hire-btn" data-user="Alex Rodriguez">Hire Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile-page" class="page">
+                <div class="profile-header">
+                    <div class="profile-avatar">JD</div>
+                    <h2 class="profile-name">Jane Doe</h2>
+                    <p class="profile-title">Content Writer & SEO Specialist</p>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Skills</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">18</div>
+                        <div class="stat-label">Hires</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.9</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>About Me</h3>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <p>Experienced content writer and SEO specialist with 5+ years of experience. I help businesses create engaging content that ranks well on search engines.</p>
+                </div>
+
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>My Skills</h3>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-tag">Content Writing</div>
+                        <div class="skill-tag">SEO</div>
+                        <div class="skill-tag">Copywriting</div>
+                        <div class="skill-tag">Blog Writing</div>
+                        <div class="skill-tag">Social Media</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>Contact Information</h3>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>jane.doe@example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>New York, NY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>Payment Methods</h3>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="payment-options">
+                        <div class="payment-option active">
+                            <i class="fab fa-paypal"></i>
+                            <div>PayPal</div>
+                        </div>
+                        <div class="payment-option">
+                            <i class="fas fa-credit-card"></i>
+                            <div>Credit Card</div>
+                        </div>
+                        <div class="payment-option">
+                            <i class="fas fa-university"></i>
+                            <div>Bank Transfer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Page -->
+            <div id="login-page" class="page">
+                <div class="auth-container">
+                    <div class="auth-form">
+                        <h2>Welcome Back</h2>
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="Enter your password">
+                        </div>
+                        <button class="auth-btn" id="login-btn">Login</button>
+                        <div class="auth-switch">
+                            Don't have an account? <a href="#" id="go-to-signup">Sign Up</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signup Page -->
+            <div id="signup-page" class="page">
+                <div class="auth-container">
+                    <div class="auth-form">
+                        <h2>Create Account</h2>
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" placeholder="Create a password">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm">Confirm Password</label>
+                            <input type="password" id="signup-confirm" placeholder="Confirm your password">
+                        </div>
+                        <button class="auth-btn" id="signup-btn">Sign Up</button>
+                        <div class="auth-switch">
+                            Already have an account? <a href="#" id="go-to-login">Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-item active" data-page="home-page">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" data-page="map-page">
+                <i class="fas fa-map"></i>
+                <span>Map</span>
+            </div>
+            <div class="nav-item" data-page="profile-page">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+            <div class="nav-item" id="auth-nav" data-page="login-page">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </div>
+        </nav>
+
+        <!-- Hire Modal -->
+        <div class="modal" id="hire-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Hire <span id="hire-user-name">User</span></h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label for="hire-message">Your Message</label>
+                    <textarea id="hire-message" rows="4" placeholder="Describe what you need help with..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="hire-budget">Budget ($)</label>
+                    <input type="number" id="hire-budget" placeholder="Enter your budget">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-options">
+                        <div class="payment-option active">
+                            <i class="fab fa-paypal"></i>
+                            <div>PayPal</div>
+                        </div>
+                        <div class="payment-option">
+                            <i class="fas fa-credit-card"></i>
+                            <div>Credit Card</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-details">
+                    <h4>Contact Details</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="contact-email">user@example.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span id="contact-phone">+1 (555) 123-4567</span>
+                    </div>
+                </div>
+                <button class="auth-btn" id="confirm-hire">Send Hire Request</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show selected page
+                const pageId = this.getAttribute('data-page');
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+                
+                // Update auth nav text if user is logged in
+                if (pageId === 'profile-page' && isLoggedIn()) {
+                    document.getElementById('auth-nav').innerHTML = '<i class="fas fa-sign-out-alt"></i><span>Logout</span>';
+                }
+            });
+        });
+
+        // Auth Navigation
+        document.getElementById('go-to-signup').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('signup-page').classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        });
+
+        document.getElementById('go-to-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('login-page').classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        });
+
+        // Login Functionality
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (email && password) {
+                // In a real app, you would validate credentials with a server
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                
+                // Show profile page
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById('profile-page').classList.add('active');
+                
+                // Update nav
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelector('[data-page="profile-page"]').classList.add('active');
+                document.getElementById('auth-nav').innerHTML = '<i class="fas fa-sign-out-alt"></i><span>Logout</span>';
+                
+                alert('Login successful!');
+            } else {
+                alert('Please enter both email and password.');
+            }
+        });
+
+        // Signup Functionality
+        document.getElementById('signup-btn').addEventListener('click', function() {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            
+            if (name && email && password && confirm) {
+                if (password !== confirm) {
+                    alert('Passwords do not match.');
+                    return;
+                }
+                
+                // In a real app, you would send this data to a server
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', name);
+                
+                // Show profile page
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById('profile-page').classList.add('active');
+                
+                // Update nav
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelector('[data-page="profile-page"]').classList.add('active');
+                document.getElementById('auth-nav').innerHTML = '<i class="fas fa-sign-out-alt"></i><span>Logout</span>';
+                
+                // Update profile name
+                document.querySelector('.profile-name').textContent = name;
+                document.querySelector('.profile-avatar').textContent = name.split(' ').map(n => n[0]).join('');
+                
+                alert('Account created successfully!');
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Check if user is logged in
+        function isLoggedIn() {
+            return localStorage.getItem('loggedIn') === 'true';
+        }
+
+        // Hire Modal Functionality
+        document.querySelectorAll('.hire-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if (!isLoggedIn()) {
+                    alert('Please login to hire someone.');
+                    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                    document.getElementById('login-page').classList.add('active');
+                    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                    return;
+                }
+                
+                const userName = this.getAttribute('data-user');
+                document.getElementById('hire-user-name').textContent = userName;
+                
+                // Set contact details based on user
+                if (userName === 'John Smith') {
+                    document.getElementById('contact-email').textContent = 'john.smith@example.com';
+                    document.getElementById('contact-phone').textContent = '+1 (555) 987-6543';
+                } else if (userName === 'Sarah Davis') {
+                    document.getElementById('contact-email').textContent = 'sarah.davis@example.com';
+                    document.getElementById('contact-phone').textContent = '+1 (555) 456-7890';
+                } else if (userName === 'Mike Johnson') {
+                    document.getElementById('contact-email').textContent = 'mike.johnson@example.com';
+                    document.getElementById('contact-phone').textContent = '+1 (555) 234-5678';
+                } else if (userName === 'Alex Rodriguez') {
+                    document.getElementById('contact-email').textContent = 'alex.rodriguez@example.com';
+                    document.getElementById('contact-phone').textContent = '+1 (555) 345-6789';
+                }
+                
+                document.getElementById('hire-modal').classList.add('active');
+            });
+        });
+
+        // Close Modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('hire-modal').classList.remove('active');
+        });
+
+        // Confirm Hire
+        document.getElementById('confirm-hire').addEventListener('click', function() {
+            const message = document.getElementById('hire-message').value;
+            const budget = document.getElementById('hire-budget').value;
+            
+            if (message && budget) {
+                alert('Hire request sent successfully!');
+                document.getElementById('hire-modal').classList.remove('active');
+                // Reset form
+                document.getElementById('hire-message').value = '';
+                document.getElementById('hire-budget').value = '';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Payment Option Selection
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Check login status on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            if (isLoggedIn()) {
+                document.getElementById('auth-nav').innerHTML = '<i class="fas fa-sign-out-alt"></i><span>Logout</span>';
+                
+                // Set profile name if available
+                const userName = localStorage.getItem('userName');
+                if (userName) {
+                    document.querySelector('.profile-name').textContent = userName;
+                    document.querySelector('.profile-avatar').textContent = userName.split(' ').map(n => n[0]).join('');
+                }
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('auth-nav').addEventListener('click', function() {
+            if (isLoggedIn()) {
+                localStorage.removeItem('loggedIn');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userName');
+                
+                document.getElementById('auth-nav').innerHTML = '<i class="fas fa-sign-in-alt"></i><span>Login</span>';
+                
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById('home-page').classList.add('active');
+                
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelector('[data-page="home-page"]').classList.add('active');
+                
+                alert('Logged out successfully!');
+            }
+        });
+    </script>
+</body>
+</html>
